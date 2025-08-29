@@ -1,0 +1,38 @@
+# This file defines a Continuous Delivery (CD) pipeline for Google Cloud Build.
+# Its logic is based on the 'cd.yaml' workflow from the google-gemini/gemini-cli repository.
+# This pipeline is intended to publish all workspaces to the package registry.
+
+steps:
+  # Step 1: Install Dependencies
+  # This step uses 'npm install' to download and install all project dependencies,
+  # ensuring the environment is ready for the publishing step.
+- name: 'us-west1-docker.pkg.dev/gemini-code-dev/gemini-code-containers/gemini-code-builder'
+  entrypoint: 'npm'
+  args: ['install']
+
+  # Step 2: Authenticate
+  # This runs a custom npm script named 'auth' to authenticate with the
+  # package registry (like npmjs or Google Artifact Registry), which is a
+  # prerequisite for publishing.
+- name: 'us-west1-docker.pkg.dev/gemini-code-dev/gemini-code-containers/gemini-code-builder'
+  entrypoint: 'npm'
+  args: ['run', 'auth']
+
+  # Step 3: Publish All Packages
+  # This is the release step. It runs 'npm publish' for all defined workspaces.
+  # --workspaces: Publishes all packages in the monorepo.
+  # --provenance: Generates provenance statements to attest to the build's origin.
+  # --access public: Publishes the packages as publicly accessible.
+- name: 'us-west1-docker.pkg.dev/gemini-code-dev/gemini-code-containers/gemini-code-builder'
+  entrypoint: 'npm'
+  args:
+    - 'publish'
+    - '--workspaces'
+    - '--provenance'
+    - '--access'
+    - 'public'
+
+# Build Options
+# Configures the default behavior for storing build logs.
+options:
+  defaultLogsBucketBehavior: REGIONAL_USER_OWNED_BUCKET

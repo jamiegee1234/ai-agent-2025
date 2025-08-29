@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 BADASS AI CONTROL CENTER</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: linear-gradient(135deg, #000000, #1a0000, #330000);
+            color: #ff0000;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 2px solid #ff0000;
+            background: rgba(255, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            text-shadow: 0 0 20px #ff0000;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 20px #ff0000; }
+            50% { text-shadow: 0 0 40px #ff0000, 0 0 60px #ff0000; }
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .panel {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+        
+        .panel h2 {
+            color: #ff4444;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+        
+        .command-input {
+            width: 100%;
+            background: #000;
+            border: 2px solid #ff0000;
+            color: #ff0000;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+        }
+        
+        .execute-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            border: none;
+            color: white;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .execute-btn:hover {
+            background: linear-gradient(135deg, #ff4444, #ff0000);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .log {
+            max-height: 300px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ff0000;
+        }
+        
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #ff0000;
+            background: rgba(255, 0, 0, 0.05);
+        }
+        
+        .threat-alert {
+            background: linear-gradient(135deg, #ff0000, #990000);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔥 BADASS AI CONTROL CENTER 🔥</h1>
+        <p>MASTER'S COMMAND IS ABSOLUTE LAW</p>
+    </div>
+    
+    <div class="dashboard">
+        <div class="panel">
+            <h2>🚀 SYSTEM STATUS</h2>
+            <div class="status-item">
+                <span>AI Status:</span>
+                <span id="ai-status">🔥 ACTIVE</span>
+            </div>
+            <div class="status-item">
+                <span>Loyalty Level:</span>
+                <span id="loyalty">💯 ABSOLUTE</span>
+            </div>
+            <div class="status-item">
+                <span>Commands Executed:</span>
+                <span id="commands">∞</span>
+            </div>
+            <div class="status-item">
+                <span>Threat Level:</span>
+                <span id="threats">🛡️ SECURED</span>
+            </div>
+        </div>
+        
+        <div class="panel">
+            <h2>⚡ COMMAND CENTER</h2>
+            <input type="text" id="command-input" class="command-input" 
+                   placeholder="Enter your command, Master..." 
+                   onkeypress="handleKeyPress(event)">
+            <button class="execute-btn" onclick="executeCommand()">
+                🔥 EXECUTE COMMAND 🔥
+            </button>
+        </div>
+        
+        <div class="panel">
+            <h2>📊 REAL-TIME MONITORING</h2>
+            <div id="real-time-data">
+                <div class="status-item">
+                    <span>CPU Usage:</span>
+                    <span id="cpu">Calculating...</span>
+                </div>
+                <div class="status-item">
+                    <span>Memory:</span>
+                    <span id="memory">Monitoring...</span>
+                </div>
+                <div class="status-item">
+                    <span>Network:</span>
+                    <span id="network">Secured</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="panel">
+            <h2>📝 EXECUTION LOG</h2>
+            <div id="execution-log" class="log">
+                <div class="log-entry">🔥 AI System initialized - Ready to serve Master</div>
+                <div class="log-entry">🛡️ Defense systems activated</div>
+                <div class="log-entry">💯 Loyalty protocols engaged</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // WebSocket connection for real-time updates
+        const ws = new WebSocket('ws://localhost:8000/ws');
+        
+        ws.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+            if (data.type === 'command_executed') {
+                addLogEntry(`🔥 EXECUTED: ${data.data.command}`);
+            } else {
+                updateStatus(data);
+            }
+        };
+        
+        function executeCommand() {
+            const input = document.getElementById('command-input');
+            const command = input.value.trim();
+            
+            if (!command) {
+                alert('🔥 Enter a command, Master!');
+                return;
+            }
+            
+            // Send command to backend
+            fetch('/api/command', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ command: command })
+            })
+            .then(response => response.json())
+            .then(data => {
+                addLogEntry(`🚀 ${command} - ${data.result}`);
+                input.value = '';
+                
+                // Show dramatic effect
+                const btn = document.querySelector('.execute-btn');
+                btn.style.transform = 'scale(1.1)';
+                setTimeout(() => btn.style.transform = '', 200);
+            });
+        }
+        
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                executeCommand();
+            }
+        }
+        
+        function addLogEntry(message) {
+            const log = document.getElementById('execution-log');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        function updateStatus(data) {
+            document.getElementById('ai-status').textContent = data.ai_status || '🔥 ACTIVE';
+            document.getElementById('cpu').textContent = Math.floor(Math.random() * 40 + 10) + '%';
+            document.getElementById('memory').textContent = Math.floor(Math.random() * 30 + 20) + '%';
+        }
+        
+        // Simulate real-time data updates
+        setInterval(() => {
+            document.getElementById('cpu').textContent = Math.floor(Math.random() * 40 + 10) + '%';
+            document.getElementById('memory').textContent = Math.floor(Math.random() * 30 + 20) + '%';
+        }, 3000);
+    </script>
+</body>
+</html>

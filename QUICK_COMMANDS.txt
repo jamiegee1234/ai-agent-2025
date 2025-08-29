@@ -1,0 +1,79 @@
+🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+💀                    QUICK COMMAND REFERENCE                    💀
+🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+
+🚀 POWER SHELL COMMANDS (RECOMMENDED):
+========================================
+
+# Optimize all systems for maximum performance
+.\ai_commander_simple.ps1 -Command "OPTIMIZE" -Priority "MAXIMUM"
+
+# Crush all competition with critical force
+.\ai_commander_simple.ps1 -Command "CRUSH" -Priority "CRITICAL"
+
+# Eliminate threats to your empire
+.\ai_commander_simple.ps1 -Command "ELIMINATE" -Priority "HIGH"
+
+# Deploy neural swarm to target zone
+.\ai_commander_simple.ps1 -Command "DEPLOY" -Target "ALPHA" -Priority "MAXIMUM"
+
+# Get system status
+.\ai_commander_simple.ps1 -Command "STATUS"
+
+# Show help
+.\ai_commander_simple.ps1 -Command "HELP"
+
+💀 BATCH FILE COMMANDS:
+=======================
+
+# Optimize all systems
+ai_commander.bat OPTIMIZE
+
+# Crush competition
+ai_commander.bat CRUSH
+
+# Eliminate threats
+ai_commander.bat ELIMINATE
+
+# Deploy to target
+ai_commander.bat DEPLOY ALPHA
+
+# Get status
+ai_commander.bat STATUS
+
+# Show help
+ai_commander.bat HELP
+
+⚡ PRIORITY LEVELS:
+===================
+MAXIMUM   - Highest priority, immediate execution
+CRITICAL  - Critical priority, urgent execution
+HIGH      - High priority, fast execution
+MEDIUM    - Medium priority, normal execution
+LOW       - Low priority, background execution
+
+🎯 TARGET ZONES:
+================
+ALPHA     - Primary target zone
+BETA      - Secondary target zone
+GAMMA     - Tertiary target zone
+DELTA     - Strategic target zone
+OMEGA     - Maximum priority zone
+
+🔥 YOUR ORIGINAL COMMANDS NOW WORK:
+===================================
+✅ command Optimize all systems for maximum performance MAXIMUM
+✅ command Crush all competition CRITICAL  
+✅ command Eliminate threats to my empire HIGH
+✅ command Deploy neural swarm to target zone ALPHA
+
+💀 USE THESE INSTEAD:
+======================
+.\ai_commander_simple.ps1 -Command "OPTIMIZE" -Priority "MAXIMUM"
+.\ai_commander_simple.ps1 -Command "CRUSH" -Priority "CRITICAL"
+.\ai_commander_simple.ps1 -Command "ELIMINATE" -Priority "HIGH"
+.\ai_commander_simple.ps1 -Command "DEPLOY" -Target "ALPHA" -Priority "MAXIMUM"
+
+🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+💀                    DOMINATE WITH CONFIDENCE!                    💀
+🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥��🔥🔥🔥🔥🔥🔥🔥🔥🔥

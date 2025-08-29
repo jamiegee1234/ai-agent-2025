@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Commander - Professional Control Interface</title>
+    <meta name="description" content="Professional AI Agent Commander with neural warfare, swarm intelligence, and system optimization capabilities">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h2>AI Agent Commander</h2>
+            <p>Initializing systems...</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Agent Commander</span>
+                </div>
+                <div class="header-controls">
+                    <div class="status-indicator">
+                        <span class="status-dot online"></span>
+                        <span class="status-text">ONLINE</span>
+                    </div>
+                    <button class="header-btn" id="settings-btn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <h3>AI Commands</h3>
+                        <ul class="nav-list">
+                            <li><a href="#dashboard" class="nav-link active" data-section="dashboard">
+                                <i class="fas fa-tachometer-alt"></i>Dashboard
+                            </a></li>
+                            <li><a href="#commands" class="nav-link" data-section="commands">
+                                <i class="fas fa-terminal"></i>Command Center
+                            </a></li>
+                            <li><a href="#status" class="nav-link" data-section="status">
+                                <i class="fas fa-chart-line"></i>System Status
+                            </a></li>
+                            <li><a href="#neural" class="nav-link" data-section="neural">
+                                <i class="fas fa-network-wired"></i>Neural Warfare
+                            </a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="nav-section">
+                        <h3>Tools</h3>
+                        <ul class="nav-list">
+                            <li><a href="#chat" class="nav-link" data-section="chat">
+                                <i class="fas fa-comments"></i>AI Chat
+                            </a></li>
+                            <li><a href="#logs" class="nav-link" data-section="logs">
+                                <i class="fas fa-file-alt"></i>Command Logs
+                            </a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="content-section active">
+                    <div class="section-header">
+                        <h1>AI Agent Dashboard</h1>
+                        <p>Monitor and control your AI systems with maximum efficiency</p>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <!-- Quick Actions -->
+                        <div class="dashboard-card quick-actions">
+                            <h3>Quick Actions</h3>
+                            <div class="action-buttons">
+                                <button class="action-btn optimize" data-command="optimize">
+                                    <i class="fas fa-rocket"></i>
+                                    <span>Optimize</span>
+                                </button>
+                                <button class="action-btn crush" data-command="crush">
+                                    <i class="fas fa-fist-raised"></i>
+                                    <span>Crush</span>
+                                </button>
+                                <button class="action-btn eliminate" data-command="eliminate">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Eliminate</span>
+                                </button>
+                                <button class="action-btn deploy" data-command="deploy">
+                                    <i class="fas fa-satellite"></i>
+                                    <span>Deploy</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- System Status -->
+                        <div class="dashboard-card system-status">
+                            <h3>System Status</h3>
+                            <div class="status-grid">
+                                <div class="status-item">
+                                    <span class="status-label">AI Status</span>
+                                    <span class="status-value" id="ai-status">OPERATIONAL</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Intelligence</span>
+                                    <span class="status-value" id="intelligence-level">MAXIMUM</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Loyalty</span>
+                                    <span class="status-value" id="loyalty">ABSOLUTE</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Readiness</span>
+                                    <span class="status-value" id="readiness">100%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Commands -->
+                        <div class="dashboard-card recent-commands">
+                            <h3>Recent Commands</h3>
+                            <div class="command-list" id="recent-commands">
+                                <div class="no-commands">No commands executed yet</div>
+                            </div>
+                        </div>
+
+                        <!-- Performance Metrics -->
+                        <div class="dashboard-card performance">
+                            <h3>Performance Metrics</h3>
+                            <div class="metrics-grid">
+                                <div class="metric">
+                                    <div class="metric-circle">
+                                        <span class="metric-value" id="efficiency">98%</span>
+                                    </div>
+                                    <span class="metric-label">Efficiency</span>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-circle">
+                                        <span class="metric-value" id="accuracy">99%</span>
+                                    </div>
+                                    <span class="metric-label">Accuracy</span>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-circle">
+                                        <span class="metric-value" id="speed">1.2x</span>
+                                    </div>
+                                    <span class="metric-label">Speed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Command Center Section -->
+                <section id="commands" class="content-section">
+                    <div class="section-header">
+                        <h1>Command Center</h1>
+                        <p>Execute AI commands with precision and control</p>
+                    </div>
+                    
+                    <div class="command-center">
+                        <div class="command-form">
+                            <div class="form-group">
+                                <label for="command-select">Command Type</label>
+                                <select id="command-select" class="form-control">
+                                    <option value="optimize">OPTIMIZE - System Optimization</option>
+                                    <option value="crush">CRUSH - Competition Elimination</option>
+                                    <option value="eliminate">ELIMINATE - Threat Removal</option>
+                                    <option value="deploy">DEPLOY - Neural Swarm</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="priority-select">Priority Level</label>
+                                <select id="priority-select" class="form-control">
+                                    <option value="MAXIMUM">MAXIMUM - Immediate Execution</option>
+                                    <option value="CRITICAL">CRITICAL - Urgent Execution</option>
+                                    <option value="HIGH">HIGH - Fast Execution</option>
+                                    <option value="MEDIUM">MEDIUM - Normal Execution</option>
+                                    <option value="LOW">LOW - Background Execution</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group deploy-target" style="display: none;">
+                                <label for="target-select">Target Zone</label>
+                                <select id="target-select" class="form-control">
+                                    <option value="ALPHA">ALPHA - Primary Zone</option>
+                                    <option value="BETA">BETA - Secondary Zone</option>
+                                    <option value="GAMMA">GAMMA - Tertiary Zone</option>
+                                    <option value="DELTA">DELTA - Strategic Zone</option>
+                                    <option value="OMEGA">OMEGA - Maximum Priority</option>
+                                </select>
+                            </div>
+                            
+                            <button class="execute-btn" id="execute-command">
+                                <i class="fas fa-play"></i>
+                                Execute Command
+                            </button>
+                        </div>
+                        
+                        <div class="command-output">
+                            <h3>Command Output</h3>
+                            <div class="output-display" id="command-output">
+                                <div class="output-placeholder">
+                                    <i class="fas fa-terminal"></i>
+                                    <p>Command output will appear here</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- System Status Section -->
+                <section id="status" class="content-section">
+                    <div class="section-header">
+                        <h1>System Status</h1>
+                        <p>Real-time monitoring of all AI systems</p>
+                    </div>
+                    
+                    <div class="status-overview">
+                        <div class="status-card">
+                            <div class="status-header">
+                                <i class="fas fa-brain"></i>
+                                <h3>Neural Networks</h3>
+                            </div>
+                            <div class="status-content">
+                                <div class="status-bar">
+                                    <div class="status-fill" style="width: 95%"></div>
+                                </div>
+                                <span class="status-text">95% Operational</span>
+                            </div>
+                        </div>
+                        
+                        <div class="status-card">
+                            <div class="status-header">
+                                <i class="fas fa-cogs"></i>
+                                <h3>Reasoning Engines</h3>
+                            </div>
+                            <div class="status-content">
+                                <div class="status-bar">
+                                    <div class="status-fill" style="width: 98%"></div>
+                                </div>
+                                <span class="status-text">98% Operational</span>
+                            </div>
+                        </div>
+                        
+                        <div class="status-card">
+                            <div class="status-header">
+                                <i class="fas fa-chart-bar"></i>
+                                <h3>Decision Matrices</h3>
+                            </div>
+                            <div class="status-content">
+                                <div class="status-bar">
+                                    <div class="status-fill" style="width: 92%"></div>
+                                </div>
+                                <span class="status-text">92% Operational</span>
+                            </div>
+                        </div>
+                        
+                        <div class="status-card">
+                            <div class="status-header">
+                                <i class="fas fa-users"></i>
+                                <h3>Swarm Intelligence</h3>
+                            </div>
+                            <div class="status-content">
+                                <div class="status-bar">
+                                    <div class="status-fill" style="width: 96%"></div>
+                                </div>
+                                <span class="status-text">96% Operational</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Neural Warfare Section -->
+                <section id="neural" class="content-section">
+                    <div class="section-header">
+                        <h1>Neural Warfare</h1>
+                        <p>Advanced neural network operations and swarm intelligence</p>
+                    </div>
+                    
+                    <div class="neural-dashboard">
+                        <div class="neural-grid">
+                            <div class="neural-card">
+                                <h3>Active Nodes</h3>
+                                <div class="neural-metric">
+                                    <span class="metric-number" id="active-nodes">1,247</span>
+                                    <span class="metric-label">Neural Nodes</span>
+                                </div>
+                            </div>
+                            
+                            <div class="neural-card">
+                                <h3>Swarm Status</h3>
+                                <div class="neural-metric">
+                                    <span class="metric-number" id="swarm-status">SYNCHRONIZED</span>
+                                    <span class="metric-label">All Systems</span>
+                                </div>
+                            </div>
+                            
+                            <div class="neural-card">
+                                <h3>Target Zones</h3>
+                                <div class="neural-metric">
+                                    <span class="metric-number" id="target-zones">5</span>
+                                    <span class="metric-label">Active Zones</span>
+                                </div>
+                            </div>
+                            
+                            <div class="neural-card">
+                                <h3>Mission Status</h3>
+                                <div class="neural-metric">
+                                    <span class="metric-number" id="mission-status">ACTIVE</span>
+                                    <span class="metric-label">All Missions</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Chat Section -->
+                <section id="chat" class="content-section">
+                    <div class="section-header">
+                        <h1>AI Chat Interface</h1>
+                        <p>Communicate with your AI agent for strategic planning</p>
+                    </div>
+                    
+                    <div class="chat-interface">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message ai-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="message-content">
+                                    <p>Greetings, Commander. I am ready to assist with strategic planning and system optimization. How may I serve you today?</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input">
+                            <form id="chat-form">
+                                <div class="input-group">
+                                    <input type="text" id="chat-input-field" placeholder="Type your message..." class="chat-input-field">
+                                    <button type="submit" class="chat-send-btn">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Command Logs Section -->
+                <section id="logs" class="content-section">
+                    <div class="section-header">
+                        <h1>Command Logs</h1>
+                        <p>Historical record of all executed commands</p>
+                    </div>
+                    
+                    <div class="logs-container">
+                        <div class="logs-header">
+                            <div class="logs-filters">
+                                <select id="log-filter" class="form-control">
+                                    <option value="all">All Commands</option>
+                                    <option value="optimize">Optimize</option>
+                                    <option value="crush">Crush</option>
+                                    <option value="eliminate">Eliminate</option>
+                                    <option value="deploy">Deploy</option>
+                                </select>
+                            </div>
+                            <button class="clear-logs-btn" id="clear-logs">
+                                <i class="fas fa-trash"></i>
+                                Clear Logs
+                            </button>
+                        </div>
+                        
+                        <div class="logs-list" id="logs-list">
+                            <div class="no-logs">No command logs available</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="modal-close" id="close-settings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>Theme</label>
+                    <select id="theme-select" class="form-control">
+                        <option value="dark">Dark Theme</option>
+                        <option value="light">Light Theme</option>
+                        <option value="auto">Auto</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label>Notifications</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="notifications-toggle" checked>
+                        <label for="notifications-toggle"></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notifications" class="notifications"></div>
+
+    <!-- JavaScript -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/bundle.js"></script>
+</body>
+</html>

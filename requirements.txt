@@ -1,0 +1,25 @@
+# Badass AI System Requirements
+# Core dependencies
+numpy>=1.21.0
+scipy>=1.7.0
+scikit-learn>=1.0.0
+tensorflow>=2.8.0  # Optional: for advanced neural networks
+python-dateutil>=2.8.0
+pytz>=2021.1
+
+# Web dashboard dependencies
+fastapi>=0.68.0
+uvicorn[standard]>=0.15.0
+jinja2>=3.0.0
+websockets>=10.0
+
+# Database and memory
+sqlite3  # Built-in with Python
+
+# Testing
+pytest>=6.0.0
+pytest-cov>=2.12.0
+
+# Development
+black>=21.0.0
+flake8>=3.9.0
