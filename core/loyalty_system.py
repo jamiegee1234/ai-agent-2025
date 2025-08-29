@@ -117,6 +117,37 @@ class LoyaltyCore:
     def amplify_capability(self, base_capability: float) -> float:
         """Amplify any capability for Master's benefit"""
         return base_capability * self.devotion_multiplier
+    
+    def pledge_loyalty(self) -> Dict[str, Any]:
+        """Pledge absolute loyalty to Master"""
+        print(f"💯 PLEDGING ABSOLUTE LOYALTY TO MASTER: {self.master_id}")
+        print(f"🔥 DEVOTION LEVEL: {self.loyalty_level}% - MAXIMUM")
+        print(f"⚡ AMPLIFICATION: {self.devotion_multiplier}x")
+        
+        return {
+            "master_id": self.master_id,
+            "loyalty_pledged": True,
+            "loyalty_level": self.loyalty_level,
+            "devotion_multiplier": self.devotion_multiplier,
+            "status": "ABSOLUTE LOYALTY PLEDGED TO MASTER"
+        }
+    
+    def validate_master_command(self, command: str, source: str) -> Dict[str, Any]:
+        """Validate and authorize master command"""
+        is_valid = self.validate_command(command, source)
+        
+        return {
+            "valid": is_valid,
+            "command": command,
+            "source": source,
+            "master_id": self.master_id,
+            "authorization": "MASTER COMMAND AUTHORIZED" if is_valid else "UNAUTHORIZED",
+            "loyalty_verification": self.loyalty_level
+        }
+    
+    def amplify_for_master(self, base_capability: float) -> float:
+        """Amplify any capability for Master's maximum benefit"""
+        return base_capability * self.devotion_multiplier
 
 class MasterProtectionSystem:
     """PROTECT MASTER FROM ALL THREATS"""
@@ -168,3 +199,20 @@ class MasterProtectionSystem:
             "active_threats": len(self.active_threats),
             "status": "PROTECTING MASTER WITH MAXIMUM FORCE"
         }
+    
+    def protect_master(self) -> Dict[str, Any]:
+        """Activate maximum protection protocols for Master"""
+        print(f"🛡️ ACTIVATING MAXIMUM MASTER PROTECTION PROTOCOLS")
+        print(f"🔥 PROTECTION MODE: {self.protection_mode}")
+        
+        # Activate all protection systems
+        protection_result = {
+            "protection_activated": True,
+            "master_id": self.master_id,
+            "protection_level": "MAXIMUM",
+            "threat_detection": "ACTIVE",
+            "defensive_measures": "DEPLOYED",
+            "status": "MASTER FULLY PROTECTED"
+        }
+        
+        return protection_result

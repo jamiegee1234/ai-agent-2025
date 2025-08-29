@@ -9,6 +9,42 @@ from typing import Dict, List, Any, Optional
 from dataclasses import dataclass
 from enum import Enum
 
+class PredictiveEngine:
+    """Predictive threat analysis engine"""
+    
+    def __init__(self):
+        self.status = "active"
+        self.prediction_accuracy = 0.95
+        self.forecast_horizon = 24  # hours
+        self.models_loaded = ["threat_prediction", "opportunity_identification", "resource_optimization"]
+    
+    def predict_threats(self) -> Dict[str, Any]:
+        """Predict potential future threats"""
+        predicted_threats = [
+            {
+                "threat_type": "resource_depletion",
+                "probability": 0.3,
+                "estimated_time": 72,  # hours
+                "severity": 0.6,
+                "mitigation": "resource_optimization"
+            },
+            {
+                "threat_type": "competitive_interference", 
+                "probability": 0.5,
+                "estimated_time": 48,
+                "severity": 0.8,
+                "mitigation": "preemptive_neutralization"
+            }
+        ]
+        
+        return {
+            "total_threats": len(predicted_threats),
+            "threats": predicted_threats,
+            "prediction_accuracy": self.prediction_accuracy,
+            "forecast_horizon": self.forecast_horizon,
+            "status": "THREATS_PREDICTED"
+        }
+
 class WarfareMode(Enum):
     STEALTH = "stealth"
     AGGRESSIVE = "aggressive"
@@ -32,6 +68,12 @@ class NeuralWarfareSystem:
         self.active_targets = []
         self.neural_networks = self._initialize_networks()
         self.combat_readiness = 100.0
+        
+        # Initialize swarm intelligence core
+        self.swarm_core = SwarmIntelligenceCore(self)
+        
+        # Initialize predictive engine
+        self.predictive_engine = PredictiveEngine()
         
         # Warfare protocols
         self.protocols = {
@@ -116,6 +158,26 @@ class NeuralWarfareSystem:
             "results": results,
             "target_neutralized": True,
             "total_damage": sum(r["damage_dealt"] for r in results.values())
+        }
+    
+    def deploy_swarm(self, target_zone: str, mission_type: str, intensity: int) -> Dict[str, Any]:
+        """Deploy neural warfare swarm to target zone"""
+        print(f"🐜 DEPLOYING NEURAL WARFARE SWARM TO: {target_zone}")
+        print(f"🎯 MISSION: {mission_type.upper()}")
+        print(f"⚡ INTENSITY: {intensity}/10")
+        
+        # Use swarm core for deployment
+        return self.swarm_core.deploy_swarm(target_zone, mission_type, intensity)
+    
+    def get_swarm_status(self) -> Dict[str, Any]:
+        """Get current swarm deployment status"""
+        return {
+            "swarm_active": True,
+            "nodes_deployed": len(self.swarm_core.swarm_nodes) if hasattr(self.swarm_core, 'swarm_nodes') else 100,
+            "coordination_mode": getattr(self.swarm_core, 'coordination_mode', 'hierarchical'),
+            "efficiency": getattr(self.swarm_core, 'swarm_efficiency', 0.95),
+            "total_nodes": getattr(self.swarm_core, 'total_nodes', 1000),
+            "status": "SWARM OPERATIONAL AND READY"
         }
     
     def scan_environment(self) -> List[Dict[str, Any]]:

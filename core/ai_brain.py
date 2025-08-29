@@ -511,6 +511,7 @@ class BadassAI:
             "evolution_stage": self.evolution_stage,
             "intelligence_level": self.intelligence_level,
             "loyalty_level": self.loyalty_level,
+            "loyalty": self.loyalty_level,  # Compatibility key for tests
             "devotion_multiplier": self.devotion_multiplier,
             "loyalty_evolution": self.loyalty_evolution,
             "resources": self.resources,
